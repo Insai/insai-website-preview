@@ -578,6 +578,30 @@ body { position: relative; }
 /* === /08 night ruler === */
 
 
+
+/* collaborators strip */
+.cb { padding: 56px 0; border-top: 1px solid var(--border-d); }
+.cb__label { margin: 0 0 32px; text-align: center; font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-dim); }
+.cb__logos { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 20px 48px; }
+.cb__logos img { display: block; width: auto; opacity: 0.75; transition: opacity 150ms ease; }
+.cb__logos img:hover { opacity: 1; }
+.cb__logos .cb--dtu { height: 27px; }
+.cb__logos .cb--rh { height: 25px; }
+.cb__logos .cb--ku { height: 27px; }
+.cb__logos .cb--cebreo { height: 24px; }
+.cb__logos .cb--opto { height: 26px; }
+.cb__logos .cb--paragit { height: 25px; }
+.cb__logos .cb--paragit { opacity: 0.55; }
+@media (max-width: 760px) {
+  .cb { padding: 40px 0; }
+  .cb__logos { gap: 24px 36px; }
+  .cb__logos .cb--dtu { height: 20px; }
+  .cb__logos .cb--rh { height: 19px; }
+  .cb__logos .cb--ku { height: 20px; }
+  .cb__logos .cb--cebreo { height: 18px; }
+  .cb__logos .cb--opto { height: 20px; }
+  .cb__logos .cb--paragit { height: 19px; }
+}
 /* why sleep, folded into The AI */
 .ai-why { margin-top: 56px; padding: 22px 0; border-top: 1px solid var(--border-d); border-bottom: 1px solid var(--border-d); display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: 14px 32px; align-items: center; }
 .ai-why__k { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-bright); }
@@ -616,7 +640,7 @@ body { position: relative; }
       <img src="assets/Insai-logo-2026-white-wordmark.png" alt="Insai" id="navbar-logo" width="81" height="28">
     </a>
     <ul class="navbar__links">
-      <li><a href="workbench-next.html" class="navbar__link" data-cta="home_nav_workbench">Workbench</a></li>
+      <li><a href="workbench-lite.html" class="navbar__link" data-cta="home_nav_workbench">Workbench</a></li>
       <li><a href="#contact" class="navbar__cta">Contact us</a></li>
     </ul>
     <button class="navbar__hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav">
@@ -629,7 +653,7 @@ body { position: relative; }
 
 <!-- Mobile nav -->
 <div class="navbar__mobile" id="mobile-nav">
-  <a href="workbench-next.html">Workbench</a>
+  <a href="workbench-lite.html">Workbench</a>
   <a href="#contact">Contact us</a>
 </div>
 
@@ -644,7 +668,7 @@ body { position: relative; }
         <h1 class="hr__h1" id="hr-title">Sleep is a window <span class="hr__accent">into brain health.</span></h1>
         <p class="hr__sub">Insai builds the headband and the AI to measure sleep in everyday life.</p>
         <div class="hr__ctas">
-          <a href="workbench-next.html" class="hr-btn hr-btn--primary" data-cta="home_hero_workbench">Explore Workbench<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11M10.5 5l5 5-5 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="workbench-lite.html" class="hr-btn hr-btn--primary" data-cta="home_hero_workbench">Explore Workbench<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11M10.5 5l5 5-5 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a href="#contact" class="hr-btn hr-btn--ghost" data-cta="home_hero_study">Run a study with us</a>
         </div>
         <div class="hr__status"><span><i class="hr__dot" aria-hidden="true"></i>Workbench beta</span><span>For Research Use Only</span></div>
@@ -666,7 +690,7 @@ body { position: relative; }
     <div class="ah__copy">
       <div class="eyebrow">At home</div>
       <h2 class="section-headline" id="ah-title">Neurophysiology is stuck in the lab. <span class="h-dim">We bring it home.</span></h2>
-      <p class="section-body">Participants sleep in their own bed with the Nexus headband. It records EEG all night, and the app tracks change over weeks.</p>
+      <p class="section-body">Participants sleep in their own beds with the Nexus headband. It records EEG all night, and the app tracks sleep patterns across weeks.</p>
     </div>
     <figure class="ah__phone">
       <div class="ah__device"><img src="assets/screenshots/home-app-trends.jpg" alt="The Nexus app's Trends screen: sleep quality and deep sleep over 30 nights, each against the person's usual band. Illustrative data." width="772" height="1630" loading="lazy"></div>
@@ -695,7 +719,7 @@ body { position: relative; }
       <button class="pf__tab" role="tab" id="pf-tab-1" aria-selected="false" aria-controls="pf-panel" data-i="1" tabindex="-1">
         <span class="pf__job"><span class="pf__num">02</span>Track</span>
         <span class="pf__title">Against their own baseline</span>
-        <span class="pf__line">Each night is compared with the participant’s usual nights.</span>
+        <span class="pf__line">Each night is measured against the participant’s own baseline.</span>
       </button>
       <button class="pf__tab" role="tab" id="pf-tab-2" aria-selected="false" aria-controls="pf-panel" data-i="2" tabindex="-1">
         <span class="pf__job"><span class="pf__num">03</span>Defend</span>
@@ -732,7 +756,7 @@ body { position: relative; }
       <p class="eyebrow">The AI</p>
       <div class="sh__row">
         <h2 class="section-headline" id="ai-title">AI is the new <span class="h-dim">microscope for sleep.</span></h2>
-        <p class="section-body">The AI model reads each night at every scale, from a one‑second spindle to a 90‑minute cycle, then compares nights across weeks. You can trace every finding to the raw signal.</p>
+        <p class="section-body">The AI models read each night at every scale, from a one‑second spindle to a 90‑minute cycle, then compares nights across weeks. You can trace every finding to the raw signal.</p>
       </div>
     </header>
 
@@ -743,7 +767,7 @@ body { position: relative; }
         <p class="ai-desc">Spindles, K-complexes and slow waves, found one by one on the trace.</p></div>
       <div class="ai-item"><div class="ai-lens"><canvas data-lens="1" aria-hidden="true"></canvas></div>
         <p class="ai-scale">30 seconds</p><h3 class="ai-title">Sleep staging</h3>
-        <p class="ai-desc">A stage and a confidence for every epoch, with uncertain epochs flagged for review.</p></div>
+        <p class="ai-desc">A stage and a confidence score for every epoch, with uncertain epochs flagged for review.</p></div>
       <div class="ai-item"><div class="ai-lens"><canvas data-lens="2" aria-hidden="true"></canvas></div>
         <p class="ai-scale">90 minutes</p><h3 class="ai-title">Sleep cycles</h3>
         <p class="ai-desc">Each pass through light, deep and REM sleep, and the awakenings that cut it short.</p></div>
@@ -788,17 +812,17 @@ body { position: relative; }
         <div class="gs-card__for"><b>Nexus Workbench</b> · You already have recordings</div>
         <div>
           <h3 class="gs-card__title">Score and check your nights in the browser.</h3>
-          <p class="gs-card__body">Upload an EDF. The AI model stages the night and marks events. Your lab reviews every epoch.</p>
+          <p class="gs-card__body">Upload an EDF. The AI models stage the night and mark events. Your lab reviews and signs off.</p>
         </div>
         <ul class="gs-card__points">
-          <li>A stage and a confidence for every 30‑second epoch</li>
+          <li>A stage and a confidence score for every 30‑second epoch</li>
           <li>Spindles, K-complexes and slow waves, marked for review</li>
-          <li>Your whole lab on the same night, from any browser</li>
+          <li>Your whole lab on the same recording, in any browser</li>
           <li>Export to EDF, CSV and JSON</li>
         </ul>
         <div class="gs-card__foot">
-          <a href="workbench-next.html#request" class="gs-cta gs-cta--primary" data-cta="home_card_workbench">Request beta access<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11M10.5 5l5 5-5 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <a href="workbench-next.html" class="tlink gs-more" data-cta="home_card_workbench_more">See what it does</a>
+          <a href="workbench-lite.html#request" class="gs-cta gs-cta--primary" data-cta="home_card_workbench">Request beta access<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11M10.5 5l5 5-5 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="workbench-lite.html" class="tlink gs-more" data-cta="home_card_workbench_more">See what it does</a>
         </div>
       </article>
       <article class="gs-card">
@@ -832,6 +856,22 @@ body { position: relative; }
   </div>
 </section>
 <!-- === /06 get-started === -->
+
+<!-- === collaborators === -->
+<section class="cb" aria-label="Collaborators">
+  <div class="container">
+    <p class="cb__label">Collaborators</p>
+    <div class="cb__logos">
+      <img class="cb--dtu" src="assets/DTU-logo-mono-trim.png" alt="Technical University of Denmark" width="104" height="152" loading="lazy">
+      <img class="cb--rh" src="assets/rh-logo-mono-trim.png" alt="Rigshospitalet" width="199" height="58" loading="lazy">
+      <img class="cb--ku" src="assets/ku-logo-clean-mono-trim.png" alt="University of Copenhagen" width="340" height="117" loading="lazy">
+      <img class="cb--cebreo" src="assets/cebreo-logo-mono-trim.png" alt="Cebreo Medical" width="200" height="80" loading="lazy">
+      <img class="cb--opto" src="assets/opto-logo-mono-trim.png" alt="OptoCeutics" width="230" height="110" loading="lazy">
+      <img class="cb--paragit" src="assets/paragit-logo-mono-trim.png" alt="Paragit Neurotech" width="174" height="57" loading="lazy">
+    </div>
+  </div>
+</section>
+<!-- === /collaborators === -->
 
 <!-- === 07 contact === -->
 <section class="contact" id="contact" aria-labelledby="contact-title">
@@ -871,7 +911,7 @@ body { position: relative; }
           </div>
           <div class="contact__form-row">
             <div class="contact__field">
-              <label for="contact-company">Company / Organization <span class="required">*</span></label>
+              <label for="contact-company">Organization <span class="required">*</span></label>
               <input type="text" id="contact-company" name="company" required placeholder="Your lab or company">
               <div class="contact__field-error" id="contact-company-error">Please enter your lab or company</div>
             </div>
@@ -888,7 +928,7 @@ body { position: relative; }
           </div>
           <div class="contact__field">
             <label for="contact-message">Message</label>
-            <textarea id="contact-message" name="message" placeholder="Tell us about your project or question..."></textarea>
+            <textarea id="contact-message" name="message" placeholder="Your study, how many participants and what you want to measure."></textarea>
           </div>
           <button type="submit" class="contact__submit" id="contact-submit">
             <span>Send message</span>
@@ -923,7 +963,7 @@ body { position: relative; }
     <div class="footer__top">
       <img src="assets/Insai-logo-2026-white-wordmark.png" alt="Insai" class="footer__logo" width="81" height="28">
       <nav class="footer__nav" aria-label="Footer">
-        <a href="workbench-next.html">Workbench</a>
+        <a href="workbench-lite.html">Workbench</a>
         <a href="#contact">Contact</a>
         <a href="https://www.linkedin.com/company/insai-neurotech/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="privacy.html">Privacy policy</a>
