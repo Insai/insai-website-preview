@@ -3,11 +3,72 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Insai | Homepage lite (staging)</title>
+<title>Insai | Sleep is a window into brain health</title>
+<!-- Google Analytics (GA4) - Consent Mode v2: loads immediately in cookieless mode -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  window.gtag = gtag;
+
+  // Set default consent state before GA4 loads
+  var storedConsent = localStorage.getItem('cookie-consent');
+  gtag('consent', 'default', {
+    analytics_storage: storedConsent === 'accepted' ? 'granted' : 'denied',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    wait_for_update: 500
+  });
+
+  window.GA_MEASUREMENT_ID = 'G-VBBBKQDH0W';
+
+  // Only the live site reports. Local previews and the preview repo stay out of the
+  // numbers, and so does any browser that opened the site once with ?notrack=1
+  // (undo with ?notrack=0). ?ga_debug=1 shows the visit in GA DebugView.
+  (function () {
+    var q = new URLSearchParams(location.search), optedOut = false;
+    try {
+      if (q.get('notrack') === '1') localStorage.setItem('insai-notrack', '1');
+      if (q.get('notrack') === '0') localStorage.removeItem('insai-notrack');
+      optedOut = localStorage.getItem('insai-notrack') === '1';
+    } catch (e) {}
+    if (!/(^|\.)insai\.tech$/.test(location.hostname) || optedOut) {
+      window['ga-disable-' + window.GA_MEASUREMENT_ID] = true;
+    }
+    window.GA_DEBUG = q.get('ga_debug') === '1';
+  })();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VBBBKQDH0W"></script>
+<script>
+  gtag('js', new Date());
+  // One path per page: /index.html reports as /, /workbench.html as /workbench
+  var gaConfig = {
+    page_location: location.origin +
+      location.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '') + location.search
+  };
+  if (window.GA_DEBUG) gaConfig.debug_mode = true; // any value, even false, turns debug on
+  gtag('config', window.GA_MEASUREMENT_ID, gaConfig);
+</script>
+<!-- /Google Analytics -->
 <!-- Staging page for the rebuilt homepage. Sections are added here one at a time,
      then the page replaces index.html. Not indexed, no analytics. -->
 <meta name="robots" content="noindex">
-<meta name="description" content="Reproducible brain biomarkers from at-home sleep.">
+<meta name="description" content="Insai builds the headband and the AI to measure sleep in everyday life, and turns nights at home into digital biomarkers for brain health. For Research Use Only.">
+<meta property="og:title" content="Insai | Sleep is a window into brain health">
+<meta property="og:description" content="Insai builds the headband and the AI to measure sleep in everyday life, and turns nights at home into digital biomarkers for brain health. For Research Use Only.">
+<meta property="og:image" content="https://insai.tech/assets/og-card.png">
+<meta property="og:image:alt" content="Insai, with an EEG waveform">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://insai.tech/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Insai">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Insai | Sleep is a window into brain health">
+<meta name="twitter:description" content="Insai builds the headband and the AI to measure sleep in everyday life, and turns nights at home into digital biomarkers for brain health. For Research Use Only.">
+<meta name="twitter:image" content="https://insai.tech/assets/og-card.png">
+<meta name="twitter:image:alt" content="Insai, with an EEG waveform">
+<link rel="canonical" href="https://insai.tech/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -267,7 +328,7 @@ main { padding-top: 56px; background: var(--bg); }
 .pf__job { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-dim); transition: color 150ms ease; }
 .pf__num { color: var(--fg-dim); }
 .pf__title { font-size: 17px; font-weight: 500; letter-spacing: -0.015em; color: rgba(255,255,255,0.62); line-height: 1.3; transition: color 150ms ease; }
-.pf__line { font-size: 15px; font-weight: 400; line-height: 1.55; color: rgba(255,255,255,0.40); max-width: 36ch; text-wrap: pretty; transition: color 150ms ease; }
+.pf__line { font-size: 15px; font-weight: 400; line-height: 1.55; color: rgba(255,255,255,0.40); max-width: 44ch; text-wrap: pretty; transition: color 150ms ease; }
 .pf__caption { display: none; }
 /* the screenshot fades out at the bottom instead of being cut mid-row: no bottom border */
 .pf__frame { margin-top: 8px; border: 1px solid var(--border-d-strong); border-bottom: 0; border-radius: 12px 12px 0 0; overflow: hidden; background: var(--surface);
@@ -374,6 +435,9 @@ main { padding-top: 56px; background: var(--bg); }
 .contact__assurances { list-style: none; margin: 32px 0 0; padding: 0; border-top: 1px solid var(--border-d); max-width: 520px; }
 .contact__assurances li { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--border-d); font-size: 15px; font-weight: 400; line-height: 1.5; color: rgba(255,255,255,0.72); }
 .contact__assurances li::before { content: ''; flex: none; width: 6px; height: 1px; background: var(--color-teal); }
+.contact__assurances--steps { counter-reset: cs; }
+.contact__assurances--steps li { counter-increment: cs; align-items: baseline; color: var(--fg); }
+.contact__assurances--steps li::before { content: counter(cs, decimal-leading-zero); width: auto; height: auto; background: none; font-family: var(--font-mono); font-size: 11px; font-weight: 500; color: var(--fg-dim); font-variant-numeric: tabular-nums; }
 .contact__email-fallback { font-size: 15px; color: var(--fg-muted); margin-top: var(--space-lg); }
 .contact__email-fallback a { color: var(--fg); transition: color 150ms ease; }
 .contact__email-fallback a::after { content: ' →'; color: var(--color-teal); }
@@ -628,6 +692,38 @@ body { position: relative; }
   .wl-cell, .wl-cell + .wl-cell { padding: 18px 0; border-right: 0; border-bottom: 1px solid var(--border-d); }
 }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Insai",
+  "url": "https://insai.tech",
+  "logo": "https://insai.tech/assets/Insai-logo-2026.png",
+  "description": "Insai builds the headband and the AI to measure sleep in everyday life, and turns nights at home into digital biomarkers for brain health. For Research Use Only.",
+  "sameAs": ["https://www.linkedin.com/company/insai-neurotech/"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Insai",
+  "url": "https://insai.tech/",
+  "publisher": { "@type": "Organization", "name": "Insai" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Insai | Sleep is a window into brain health",
+  "url": "https://insai.tech/",
+  "description": "Insai builds the headband and the AI to measure sleep in everyday life, and turns nights at home into digital biomarkers for brain health. For Research Use Only.",
+  "primaryImageOfPage": { "@type": "ImageObject", "url": "https://insai.tech/assets/og-card.png" },
+  "isPartOf": { "@type": "WebSite", "url": "https://insai.tech/" },
+  "about": { "@type": "Organization", "name": "Insai" }
+}
+</script>
 </head>
 <body>
 
@@ -706,28 +802,28 @@ body { position: relative; }
       <div class="eyebrow">The Nexus platform</div>
       <div class="sh__row">
         <h2 class="section-headline" id="pf-title">From a night in bed to <span class="h-dim">a result you can check.</span></h2>
-        <p class="section-body">Every recording reaches the portal with its raw signal and analysis methods.</p>
+        <p class="section-body">Most wearables estimate sleep from movement and heart rate. Nexus records brain activity and analyzes every night in full.</p>
       </div>
     </header>
 
     <div class="pf__tabs" role="tablist" aria-label="Platform screens">
       <button class="pf__tab is-active" role="tab" id="pf-tab-0" aria-selected="true" aria-controls="pf-panel" data-i="0">
         <span class="pf__job"><span class="pf__num">01</span>Analyze</span>
-        <span class="pf__title">A full night in detail</span>
-        <span class="pf__line">Every 30‑second epoch is staged, so you see each cycle and every awakening.</span>
+        <span class="pf__title">Full sleep analysis from EEG</span>
+        <span class="pf__line">Macro and microstructure: stages, cycles, arousals, spindles and K‑complexes.</span>
       </button>
       <button class="pf__tab" role="tab" id="pf-tab-1" aria-selected="false" aria-controls="pf-panel" data-i="1" tabindex="-1">
         <span class="pf__job"><span class="pf__num">02</span>Track</span>
-        <span class="pf__title">Against their own baseline</span>
-        <span class="pf__line">Each night is measured against the participant’s own baseline.</span>
+        <span class="pf__title">Multi‑night trends</span>
+        <span class="pf__line">Every measure tracked across nights, against the participant’s own baseline.</span>
       </button>
       <button class="pf__tab" role="tab" id="pf-tab-2" aria-selected="false" aria-controls="pf-panel" data-i="2" tabindex="-1">
-        <span class="pf__job"><span class="pf__num">03</span>Defend</span>
-        <span class="pf__title">Results you can rerun</span>
-        <span class="pf__line">A reviewer can rerun the analysis and get the same answer.</span>
+        <span class="pf__job"><span class="pf__num">03</span>Monitor</span>
+        <span class="pf__title">Study quality, night by night</span>
+        <span class="pf__line">Signal quality, wear time and compliance for every participant and night.</span>
       </button>
     </div>
-    <p class="pf__caption" aria-hidden="true"><b>A full night in detail</b>Every 30‑second epoch is staged, so you see each cycle and every awakening.</p>
+    <p class="pf__caption" aria-hidden="true"><b>Full sleep analysis from EEG</b>Macro and microstructure: stages, cycles, arousals, spindles and K‑complexes.</p>
 
     <div class="pf__frame" id="pf-panel" role="tabpanel" aria-labelledby="pf-tab-0">
       <div class="pf__bar">
@@ -756,7 +852,7 @@ body { position: relative; }
       <p class="eyebrow">The AI</p>
       <div class="sh__row">
         <h2 class="section-headline" id="ai-title">AI is the new <span class="h-dim">microscope for sleep.</span></h2>
-        <p class="section-body">The AI models read each night at every scale, from a one‑second spindle to a 90‑minute cycle, then compares nights across weeks. You can trace every finding to the raw signal.</p>
+        <p class="section-body">The AI models read each night at every scale, from a one‑second spindle to a 90‑minute cycle, then compare nights across weeks.</p>
       </div>
     </header>
 
@@ -781,7 +877,7 @@ body { position: relative; }
 
     <div class="ai-why">
       <p class="ai-why__k">Why sleep</p>
-      <p class="ai-why__t">Sleep is run by the same brain circuits that Alzheimer’s, Parkinson’s and depression affect, so changes show up in the night.</p>
+      <p class="ai-why__t">Alzheimer’s, Parkinson’s and depression disrupt the neural circuits that regulate sleep. Each night is a new reading of those circuits.</p>
       <div class="ai-why__links"><span class="ai-why__soon">Science page <small>Coming soon</small></span></div>
     </div>
   </div>
@@ -795,7 +891,7 @@ body { position: relative; }
       <div class="eyebrow">Get started</div>
       <div class="sh__row">
         <h2 class="section-headline" id="gs-title">Start with the nights you have. <span class="h-dim">Record the next ones at home.</span></h2>
-        <p class="section-body">Workbench scores the recordings you already have. For a new study, we ship headbands to your participants and their nights land in the same place.</p>
+        <p class="section-body">Get more out of the recordings you already have, or run your next sleep study at home.</p>
       </div>
     </header>
 
@@ -811,17 +907,17 @@ body { position: relative; }
         </div>
         <div class="gs-card__for"><b>Nexus Workbench</b> · You already have recordings</div>
         <div>
-          <h3 class="gs-card__title">Score and check your nights in the browser.</h3>
-          <p class="gs-card__body">Upload an EDF. The AI models stage the night and mark events. Your lab reviews and signs off.</p>
+          <h3 class="gs-card__title">The IDE for biosignals.</h3>
+          <p class="gs-card__body">Build datasets, validate models and test devices, with your team and AI agents.</p>
         </div>
         <ul class="gs-card__points">
-          <li>A stage and a confidence score for every 30‑second epoch</li>
-          <li>Spindles, K-complexes and slow waves, marked for review</li>
-          <li>Your whole lab on the same recording, in any browser</li>
-          <li>Export to EDF, CSV and JSON</li>
+          <li>Label nights faster, with AI pre‑scoring you review</li>
+          <li>Check your model against expert scoring</li>
+          <li>Validate your device against a reference recording</li>
+          <li>Hand routine analysis to your agents, in early access</li>
         </ul>
         <div class="gs-card__foot">
-          <a href="workbench-lite.html#request" class="gs-cta gs-cta--primary" data-cta="home_card_workbench">Request beta access<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11M10.5 5l5 5-5 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="workbench-lite.html#request" class="gs-cta gs-cta--primary" data-cta="home_card_workbench">Request access<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11M10.5 5l5 5-5 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a href="workbench-lite.html" class="tlink gs-more" data-cta="home_card_workbench_more">See what it does</a>
         </div>
       </article>
@@ -839,13 +935,13 @@ body { position: relative; }
         <div class="gs-card__for"><b>Research kit</b> · You are planning a study</div>
         <div>
           <h3 class="gs-card__title">Every bedroom becomes a study site.</h3>
-          <p class="gs-card__body">We ship a kit to each participant. They record at home, and every night arrives in your portal staged and quality‑checked.</p>
+          <p class="gs-card__body">Run a sleep EEG study without a sleep lab. We ship the full kit and deliver every night analyzed.</p>
         </div>
         <ul class="gs-card__points">
-          <li>A Nexus headband and the app for each participant</li>
-          <li>A signal check before every night</li>
-          <li>Nights sync to your portal each morning</li>
-          <li>We onboard participants and flag missed nights early</li>
+          <li>Participants set up at home, guided by the app</li>
+          <li>Nights reach your portal without anyone moving files</li>
+          <li>Every night arrives analyzed and quality‑checked</li>
+          <li>Missed nights and poor signal show up while the study runs</li>
         </ul>
         <div class="gs-card__foot">
           <a href="#contact" class="gs-cta gs-cta--primary" data-inquiry="Research kit quote" data-cta="home_card_kit_quote">Request a kit quote<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11M10.5 5l5 5-5 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -858,7 +954,7 @@ body { position: relative; }
 <!-- === /06 get-started === -->
 
 <!-- === collaborators === -->
-<section class="cb" aria-label="Collaborators">
+<section class="cb" id="collaborators" aria-label="Collaborators">
   <div class="container">
     <p class="cb__label">Collaborators</p>
     <div class="cb__logos">
@@ -878,18 +974,17 @@ body { position: relative; }
   <div class="container">
     <div class="contact__grid">
       <div class="contact__text">
-        <div class="eyebrow">Get in touch</div>
-        <h2 class="section-headline" id="contact-title">Tell us what you want to measure.</h2>
-        <p class="contact__body">Describe your study and the signal you&apos;re after. We&apos;ll tell you what we can measure today and what we can&apos;t yet.</p>
-        <ul class="contact__assurances">
-          <li>A straight answer on feasibility</li>
-          <li>A reply within one business day</li>
-          <li>Your data and study details stay confidential</li>
+        <div class="eyebrow">Contact us</div>
+        <h2 class="section-headline" id="contact-title">Run a study with us.</h2>
+        <p class="contact__body">Tell us about your study. We&apos;ll follow up quickly to scope it with you.</p>
+        <ul class="contact__assurances contact__assurances--steps">
+          <li>Send a few lines about your study.</li>
+          <li>We scope it with you: participants, nights and measures.</li>
+          <li>You get a study plan and a kit quote.</li>
         </ul>
-        <p class="contact__email-fallback">Prefer email? <a href="mailto:mark@insai.tech">mark@insai.tech</a></p>
       </div>
       <div class="contact__form-card">
-        <form id="contact-form" action="https://formspree.io/f/meeleqvr" method="POST" novalidate>
+        <form id="contact-form" action="https://formspree.io/f/meeleqvr" method="POST" novalidate data-form-name="study-inquiry">
           <div class="contact__honeypot" aria-hidden="true">
             <input type="text" name="_gotcha" tabindex="-1" autocomplete="off">
           </div>
@@ -935,7 +1030,7 @@ body { position: relative; }
             <span class="contact__spinner"></span>
           </button>
           <div class="contact__error" id="contact-error">
-            <p>Something went wrong. Please try again or email us at <a href="mailto:mark@insai.tech">mark@insai.tech</a>.</p>
+            <p>Something went wrong. Please try again in a moment.</p>
             <button type="button" id="contact-retry">Try again</button>
           </div>
         </form>
@@ -944,7 +1039,7 @@ body { position: relative; }
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
           </div>
           <h3>Message sent</h3>
-          <p>We reply within one business day.</p>
+          <p>We&rsquo;ll get back to you soon.</p>
           <a href="#" id="contact-reset">Send another message</a>
         </div>
       </div>
@@ -969,14 +1064,8 @@ body { position: relative; }
         <a href="privacy.html">Privacy policy</a>
       </nav>
     </div>
-    <div class="footer__grid">
-      <div class="footer__cell">Insai · Copenhagen</div>
-      <div class="footer__cell">Rev 2026.12</div>
-      <div class="footer__cell">For research use only</div>
-      <div class="footer__cell footer__scale"><span class="footer__bar" aria-hidden="true"></span><span>30 s</span></div>
-    </div>
     <div class="footer__base">
-      <span class="footer__text">&copy; 2026 Insai. Copenhagen.</span>
+      <span class="footer__text">&copy; 2026 Insai, Copenhagen. For Research Use Only.</span>
     </div>
   </div>
 </footer>
@@ -1479,13 +1568,15 @@ body { position: relative; }
     submit.disabled = true;
     submit.querySelector('span:first-child').textContent = 'Sending...';
     error.classList.remove('is-visible');
-    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+    var fd = new FormData(form);
+    fetch(form.action, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } })
       .then(function (r) {
         if (!r.ok) throw new Error('send failed');
         form.style.display = 'none';
         success.classList.add('is-visible');
+        if (window.gtag) gtag('event', 'generate_lead', { form_name: form.dataset.formName || 'study-inquiry', inquiry_type: fd.get('inquiry') || 'unspecified' });
       })
-      .catch(function () { error.classList.add('is-visible'); })
+      .catch(function () { error.classList.add('is-visible'); if (window.gtag) gtag('event', 'form_error', { form_name: form.dataset.formName || 'study-inquiry' }); })
       .finally(function () {
         submit.classList.remove('is-loading');
         submit.disabled = false;
@@ -1562,5 +1653,142 @@ body { position: relative; }
 })();
 </script>
 <!-- === /08 night ruler === -->
+
+  <!-- Cookie Consent Banner -->
+<div id="cookie-consent-banner" style="display:none;position:fixed;bottom:24px;left:24px;right:24px;max-width:480px;z-index:10000;background:#14181D;border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:20px 24px;box-shadow:0 8px 32px rgba(0,0,0,0.5);font-family:'Geist',system-ui,-apple-system,sans-serif;opacity:0;transform:translateY(16px);transition:opacity 0.4s ease,transform 0.4s ease;">
+  <p style="margin:0 0 16px 0;font-size:14px;line-height:1.6;color:#CBD5E1;">We use analytics cookies to understand how visitors interact with our site. No advertising or third-party tracking. <a href="privacy.html" style="color:#1BA8A0;text-decoration:underline;">Privacy policy</a></p>
+  <div style="display:flex;gap:10px;align-items:center;">
+    <button id="cookie-accept" style="padding:10px 28px;border-radius:8px;border:none;background:#1BA8A0;color:#fff;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;transition:background 0.2s;">Accept</button>
+    <button id="cookie-decline" style="padding:10px 16px;border-radius:8px;border:none;background:transparent;color:rgba(255,255,255,0.72);font-size:13px;font-weight:400;font-family:inherit;cursor:pointer;">No thanks</button>
+  </div>
+</div>
+<script>
+(function() {
+  var consent = localStorage.getItem('cookie-consent');
+  var consentTime = localStorage.getItem('cookie-consent-time');
+  // Re-show banner if declined more than 30 days ago
+  var expired = consent === 'declined' && consentTime &&
+    (Date.now() - parseInt(consentTime, 10)) > 30 * 24 * 60 * 60 * 1000;
+  if (!consent || expired) {
+    // Show after 1.5s delay so visitor sees the page first
+    setTimeout(function() {
+      var banner = document.getElementById('cookie-consent-banner');
+      banner.style.display = 'block';
+      // Trigger animation on next frame
+      requestAnimationFrame(function() {
+        requestAnimationFrame(function() {
+          banner.style.opacity = '1';
+          banner.style.transform = 'translateY(0)';
+        });
+      });
+    }, 1500);
+  }
+  document.getElementById('cookie-accept').addEventListener('click', function() {
+    localStorage.setItem('cookie-consent', 'accepted');
+    localStorage.setItem('cookie-consent-time', String(Date.now()));
+    document.getElementById('cookie-consent-banner').style.display = 'none';
+    gtag('consent', 'update', { analytics_storage: 'granted' });
+  });
+  document.getElementById('cookie-decline').addEventListener('click', function() {
+    localStorage.setItem('cookie-consent', 'declined');
+    localStorage.setItem('cookie-consent-time', String(Date.now()));
+    document.getElementById('cookie-consent-banner').style.display = 'none';
+  });
+})();
+</script>
+
+<script>
+(function () {
+  function send(name, params) { if (window.gtag) gtag('event', name, params); }
+
+  // Keep the campaign a visitor arrived with (for this tab), so a form sent
+  // later, on any page, still says which post or channel brought them.
+  var KEYS = ['utm_source', 'utm_medium', 'utm_campaign'];
+  var store = {};
+  try { store = JSON.parse(sessionStorage.getItem('insai_utm') || '{}') || {}; } catch (e) {}
+  var q = new URLSearchParams(location.search);
+  if (KEYS.some(function (k) { return q.get(k); })) {
+    store = {};
+    KEYS.forEach(function (k) { if (q.get(k)) store[k] = q.get(k).slice(0, 100); });
+    try { sessionStorage.setItem('insai_utm', JSON.stringify(store)); } catch (e) {}
+  }
+  document.querySelectorAll('input[data-utm]').forEach(function (el) {
+    el.value = store[el.getAttribute('data-utm')] || '';
+  });
+
+  function sectionOf(el) {
+    var sec = el.closest('section[id]');
+    if (sec) return sec.id;
+    if (el.closest('footer')) return 'footer';
+    if (el.closest('#navbar, #mobile-nav')) return 'nav';
+    return 'other';
+  }
+  function slug(t) {
+    return (t || '').toLowerCase().replace(/&[a-z]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
+  }
+
+  // Every link and button click. Tagged ones keep their data-cta name; the rest
+  // are named section:link-text, so nothing on the page goes uncounted.
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('a[href], button');
+    if (!el || el.closest('#cookie-consent-banner') || (el.type === 'submit' && el.form)) return;
+    var text = (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim();
+    var label = text || el.getAttribute('aria-label') || (el.querySelector('img') || {}).alt || 'icon';
+    var section = sectionOf(el);
+    var params = { cta: el.getAttribute('data-cta') || section + ':' + slug(label), section: section, link_text: label.slice(0, 100) };
+    if (el.href) params.link_url = el.href;
+    send('cta_click', params);
+  }, true);
+
+  // A section counts as seen once half of it (or half the screen, for tall
+  // sections) has been on screen for a full second.
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section[id]'));
+  if ('IntersectionObserver' in window && sections.length) {
+    var timers = {};
+    var steps = [];
+    for (var i = 0; i <= 20; i++) steps.push(i / 20);
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var id = en.target.id;
+        var need = Math.min(en.boundingClientRect.height, window.innerHeight) * 0.5;
+        if (en.isIntersecting && en.intersectionRect.height >= need) {
+          if (!timers[id]) {
+            timers[id] = setTimeout(function () {
+              io.unobserve(en.target);
+              send('section_view', { section: id, section_index: sections.indexOf(en.target) + 1 });
+            }, 1000);
+          }
+        } else if (timers[id]) {
+          clearTimeout(timers[id]);
+          timers[id] = 0;
+        }
+      });
+    }, { threshold: steps });
+    sections.forEach(function (sec) { io.observe(sec); });
+  }
+
+  // Scroll depth at 25, 50, 75 and 100 percent of the page
+  var marks = [25, 50, 75, 100], hit = {}, ticking = false;
+  function checkDepth() {
+    ticking = false;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = max <= 0 ? 100 : window.scrollY / max * 100;
+    marks.forEach(function (m) {
+      if (!hit[m] && pct >= m - 1) { hit[m] = true; send('scroll_depth', { depth: m }); }
+    });
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(checkDepth); }
+  }, { passive: true });
+
+  // First touch on a form (the send itself is generate_lead, failures form_error)
+  document.querySelectorAll('form').forEach(function (form) {
+    form.addEventListener('focusin', function onStart() {
+      form.removeEventListener('focusin', onStart);
+      send('form_start', { form_name: form.dataset.formName || 'study-inquiry' });
+    });
+  });
+})();
+</script>
 </body>
 </html>

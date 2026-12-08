@@ -4,8 +4,53 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>[lite] Nexus Workbench | The IDE for biosignals | Insai</title>
-<!-- Staging copy of workbench.html with the home-next finish. Not indexed, no analytics, no cookie banner. -->
+<title>Nexus Workbench | The IDE for biosignals | Insai</title>
+<!-- Google Analytics (GA4) - Consent Mode v2: loads immediately in cookieless mode -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  window.gtag = gtag;
+
+  // Set default consent state before GA4 loads
+  var storedConsent = localStorage.getItem('cookie-consent');
+  gtag('consent', 'default', {
+    analytics_storage: storedConsent === 'accepted' ? 'granted' : 'denied',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    wait_for_update: 500
+  });
+
+  window.GA_MEASUREMENT_ID = 'G-VBBBKQDH0W';
+
+  // Only the live site reports. Local previews and the preview repo stay out of the
+  // numbers, and so does any browser that opened the site once with ?notrack=1
+  // (undo with ?notrack=0). ?ga_debug=1 shows the visit in GA DebugView.
+  (function () {
+    var q = new URLSearchParams(location.search), optedOut = false;
+    try {
+      if (q.get('notrack') === '1') localStorage.setItem('insai-notrack', '1');
+      if (q.get('notrack') === '0') localStorage.removeItem('insai-notrack');
+      optedOut = localStorage.getItem('insai-notrack') === '1';
+    } catch (e) {}
+    if (!/(^|\.)insai\.tech$/.test(location.hostname) || optedOut) {
+      window['ga-disable-' + window.GA_MEASUREMENT_ID] = true;
+    }
+    window.GA_DEBUG = q.get('ga_debug') === '1';
+  })();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VBBBKQDH0W"></script>
+<script>
+  gtag('js', new Date());
+  // One path per page: /index.html reports as /, /workbench.html as /workbench
+  var gaConfig = {
+    page_location: location.origin +
+      location.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '') + location.search
+  };
+  if (window.GA_DEBUG) gaConfig.debug_mode = true; // any value, even false, turns debug on
+  gtag('config', window.GA_MEASUREMENT_ID, gaConfig);
+</script>
+<!-- /Google Analytics -->
 <meta name="description" content="The IDE for biosignals. Build datasets, validate models and test devices, with your team and AI agents. Free during beta. For Research Use Only.">
 <meta property="og:title" content="Nexus Workbench | The IDE for biosignals | Insai">
 <meta property="og:description" content="The IDE for biosignals. Build datasets, validate models and test devices, with your team and AI agents. Free during beta. For Research Use Only.">
@@ -4866,7 +4911,7 @@ body { position: relative; }
 <section class="wb-section wb-who" id="use-cases">
   <div class="container">
     <div class="eyebrow">Use cases</div>
-    <h2 class="section-headline">From raw recordings to <span class="accent">labels you can defend.</span></h2>
+    <h2 class="section-headline">From raw signal <span class="accent">to ground truth.</span></h2>
     <div class="wb-who__row">
       <div class="wb-who__card">
         <span class="wb-who__for">Research labs</span>
@@ -4908,16 +4953,16 @@ body { position: relative; }
         <h3 class="wb-feat__title">Built for speed.</h3>
         <p class="wb-feat__sub">Open a full night in the browser and step through it without waiting. Nothing to install.</p>
         <ul class="wb-feat__points">
-          <li><b>No waiting.</b> The next epoch is loaded before you reach it.</li>
+          <li><b>Fast end to end.</b> Open, scroll and score without lag.</li>
           <li><b>Keyboard first.</b> Score, mark and navigate without the mouse.</li>
-          <li><b>PSG and wearable EEG.</b> EEG, EOG, EMG and ECG in one view.</li>
+          <li><b>PSG and wearables.</b> EEG, EOG, EMG and ECG on one timeline.</li>
         </ul>
         </div>
         <div class="wb-feat__visual wb-fl__visual">
         <div class="platform__screen-frame wb-shot wb-shot--fast" data-full-video="assets/screenshots/wb-1-fast-arrow-keys.mp4?v=20nov">
           <div class="platform__screen-bar"><span class="platform__screenshot-dot"></span><span class="platform__screenshot-dot"></span><span class="platform__screenshot-dot"></span><span class="platform__screen-url">Workbench &middot; scrolling a night with the arrow key</span><button type="button" class="wb-shot__expand" aria-label="Open full size"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg></button></div>
           <div class="wb-shot__media">
-            <video class="wb-feat__video wb-keyclip" data-src="assets/screenshots/wb-1-fast-arrow-keys.mp4?v=20nov" poster="assets/screenshots/wb-1-fast-desk.webp?v=19nov" muted loop playsinline preload="none" width="1680" height="946" data-keys="1.4 &rarr; Hold to scroll|5.0 - 100 epochs later|5.8 2 Score it N2" aria-label="Holding the right arrow key scrolls through about 100 epochs of a headband night in under four seconds. The hypnogram cursor moves along the night, then one key scores the epoch as N2."></video>
+            <video class="wb-feat__video wb-keyclip" data-src="assets/screenshots/wb-1-fast-arrow-keys.mp4?v=20nov" poster="assets/screenshots/wb-1-fast-desk.webp?v=19nov" muted loop playsinline preload="none" width="1680" height="946" data-keys="1.4 &rarr; Hold to scroll|5.0 - 100 epochs later|5.8 2 Score it N2" aria-label="Holding the right arrow key scrolls smoothly through a headband night. The hypnogram cursor moves along the night, then one key scores the epoch as N2."></video>
             <span class="wb-keyhud" aria-hidden="true"><kbd></kbd><span></span></span>
           </div>
         </div>
@@ -4962,7 +5007,7 @@ body { position: relative; }
         <div class="platform__screen-frame wb-shot wb-shot--shared" data-full-video="assets/screenshots/wb-3-shared-assign.mp4?v=19nov">
           <div class="platform__screen-bar"><span class="platform__screenshot-dot"></span><span class="platform__screenshot-dot"></span><span class="platform__screenshot-dot"></span><span class="platform__screen-url">Workbench &middot; a project, a two-device night, a blind task</span><button type="button" class="wb-shot__expand" aria-label="Open full size"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg></button></div>
           <div class="wb-shot__media">
-            <video class="wb-feat__video wb-keyclip" data-src="assets/screenshots/wb-3-shared-assign.mp4?v=23nov" data-poster="assets/screenshots/wb-3-shared-assign-poster.webp?v=19nov" muted loop playsinline preload="none" width="1680" height="946" data-keys="0.2 - A project with 8 nights|2.2 - One night, two devices|5.5 - Research marks|8.4 - Pick a night|9.2 - Assign as a task|10.7 - Blind|11.6 - Task assigned" aria-label="A project with eight nights. One night recorded on a headband and PSG together opens with both recordings on one clock, then the research marks tab, then the night is given to a scorer as a blind task."></video>
+            <video class="wb-feat__video wb-keyclip" data-src="assets/screenshots/wb-3-shared-assign.mp4?v=23nov" data-poster="assets/screenshots/wb-3-shared-assign-poster.webp?v=19nov" muted loop playsinline preload="none" width="1680" height="946" data-keys="0.2 - A project with 8 nights|2.2 - One night, two devices|5.5 - Research marks|8.4 - Pick a night|9.2 - Assign as a task|10.7 - Blind|11.6 - Task assigned" aria-label="A project with eight nights. One night recorded on a headband and PSG is paired in the project, then the research marks tab, then the night is given to a scorer as a blind task."></video>
             <span class="wb-keyhud" aria-hidden="true"><kbd></kbd><span></span></span>
           </div>
         </div>
@@ -4973,13 +5018,13 @@ body { position: relative; }
         <div class="wb-feat__text wb-fl__text">
           <div class="wb-fl__k"><span class="wbn-orb wbn-orb--30" data-orb="agents" aria-hidden="true"></span><span>Agents</span><span class="wb-feat__badge">Early access</span></div>
         <h3 class="wb-feat__title">Your agents, fluent in biosignals.</h3>
-        <p class="wb-feat__sub">Agents clean signals, test detectors and compare scorings. Your team reviews every result.</p>
+        <p class="wb-feat__sub">Biosignal best practices, packaged as skills for your coding agent.</p>
         <ul class="wb-feat__points">
-          <li><b>Connect it.</b> One command adds Workbench to your coding agent.</li>
-          <li><b>Equip it.</b> Skills for preprocessing, signal QC, events and scoring comparison.</li>
-          <li><b>Review it.</b> Agent marks land in their own layer. Your scoring never changes.</li>
+          <li><b>Connect it.</b> One command installs the skills and MCP server.</li>
+          <li><b>Equip it.</b> Preprocessing, signal QC, event detection and more.</li>
+          <li><b>Review it.</b> Agent marks land in their own layer.</li>
         </ul>
-        <p class="wb-feat__secure"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.8" y="2.8" width="12.4" height="10.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="m4.6 6.2 2 1.8-2 1.8M8.4 10h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Skill stack and MCP server.</b> Works with Claude Code and Codex.</span></p>
+        <p class="wb-feat__secure"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.8" y="2.8" width="12.4" height="10.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="m4.6 6.2 2 1.8-2 1.8M8.4 10h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Bring your own agent.</b> Claude Code, Codex or any MCP client.</span></p>
         </div>
         <div class="wb-feat__visual wb-fl__visual">
         <div class="platform__screen-frame wb-pack">
@@ -5198,7 +5243,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   <div class="container">
     <div class="eyebrow">Where it fits</div>
     <h2 class="section-headline">Integrates into <span class="accent">your existing workflows.</span></h2>
-    <p class="wb-fit__sub">Your recordings, labels and methods live in separate tools. Workbench connects them, from raw signal to results.</p>
+    <p class="wb-fit__sub">Your recordings, labels and methods live in separate tools. Workbench brings them together, from raw signal to results.</p>
 
     <div class="wb-eco" role="img" aria-label="Diagram: recordings from PSG and lab systems, wearable EEG and existing scoring go into Nexus Workbench. Workbench has a signal viewer, analysis, a workspace and secure storage, plus agents in early access, which connect your agents and code, such as Claude Code, Codex, any MCP client and your own code, through skills and MCP. What you get: labeled nights, training datasets and analysis reports.">
       <div class="wb-eco__col wb-eco__col--in">
@@ -5263,7 +5308,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
         </ol>
       </div>
       <div class="contact__form-card">
-        <form id="contact-form" action="https://formspree.io/f/meeleqvr" method="POST" novalidate data-form-name="workbench-request" data-submit-label="Request access">
+        <form id="contact-form" action="https://formspree.io/f/meeleqvr" method="POST" novalidate data-form-name="workbench-request" data-submit-label="Join the waiting list">
           <div class="contact__honeypot" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
           <input type="hidden" name="_subject" value="Workbench access request">
           <input type="hidden" name="page" value="workbench">
@@ -5326,21 +5371,14 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     <div class="footer__top">
       <img src="assets/Insai-logo-2026-white-wordmark.png" alt="Insai" class="footer__logo" width="81" height="28">
       <nav class="footer__nav" aria-label="Footer">
-        <a href="workbench-lite.html">Workbench</a>
         <a href="home-lite.html">Home</a>
         <a href="#request">Request access</a>
         <a href="https://www.linkedin.com/company/insai-neurotech/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="privacy.html">Privacy policy</a>
       </nav>
     </div>
-    <div class="footer__grid">
-      <div class="footer__cell">Insai &middot; Copenhagen</div>
-      <div class="footer__cell">Rev 2026.12</div>
-      <div class="footer__cell">For research use only</div>
-      <div class="footer__cell footer__scale"><span class="footer__bar" aria-hidden="true"></span><span>30 s</span></div>
-    </div>
     <div class="footer__base">
-      <span class="footer__text">&copy; 2026 Insai. Copenhagen.</span>
+      <span class="footer__text">&copy; 2026 Insai, Copenhagen. For Research Use Only.</span>
     </div>
   </div>
 </footer>
@@ -5729,5 +5767,142 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 })();
 </script>
 <!-- === /wbn orbs === -->
+
+  <!-- Cookie Consent Banner -->
+<div id="cookie-consent-banner" style="display:none;position:fixed;bottom:24px;left:24px;right:24px;max-width:480px;z-index:10000;background:#14181D;border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:20px 24px;box-shadow:0 8px 32px rgba(0,0,0,0.5);font-family:'Geist',system-ui,-apple-system,sans-serif;opacity:0;transform:translateY(16px);transition:opacity 0.4s ease,transform 0.4s ease;">
+  <p style="margin:0 0 16px 0;font-size:14px;line-height:1.6;color:#CBD5E1;">We use analytics cookies to understand how visitors interact with our site. No advertising or third-party tracking. <a href="privacy.html" style="color:#1BA8A0;text-decoration:underline;">Privacy policy</a></p>
+  <div style="display:flex;gap:10px;align-items:center;">
+    <button id="cookie-accept" style="padding:10px 28px;border-radius:8px;border:none;background:#1BA8A0;color:#fff;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;transition:background 0.2s;">Accept</button>
+    <button id="cookie-decline" style="padding:10px 16px;border-radius:8px;border:none;background:transparent;color:rgba(255,255,255,0.72);font-size:13px;font-weight:400;font-family:inherit;cursor:pointer;">No thanks</button>
+  </div>
+</div>
+<script>
+(function() {
+  var consent = localStorage.getItem('cookie-consent');
+  var consentTime = localStorage.getItem('cookie-consent-time');
+  // Re-show banner if declined more than 30 days ago
+  var expired = consent === 'declined' && consentTime &&
+    (Date.now() - parseInt(consentTime, 10)) > 30 * 24 * 60 * 60 * 1000;
+  if (!consent || expired) {
+    // Show after 1.5s delay so visitor sees the page first
+    setTimeout(function() {
+      var banner = document.getElementById('cookie-consent-banner');
+      banner.style.display = 'block';
+      // Trigger animation on next frame
+      requestAnimationFrame(function() {
+        requestAnimationFrame(function() {
+          banner.style.opacity = '1';
+          banner.style.transform = 'translateY(0)';
+        });
+      });
+    }, 1500);
+  }
+  document.getElementById('cookie-accept').addEventListener('click', function() {
+    localStorage.setItem('cookie-consent', 'accepted');
+    localStorage.setItem('cookie-consent-time', String(Date.now()));
+    document.getElementById('cookie-consent-banner').style.display = 'none';
+    gtag('consent', 'update', { analytics_storage: 'granted' });
+  });
+  document.getElementById('cookie-decline').addEventListener('click', function() {
+    localStorage.setItem('cookie-consent', 'declined');
+    localStorage.setItem('cookie-consent-time', String(Date.now()));
+    document.getElementById('cookie-consent-banner').style.display = 'none';
+  });
+})();
+</script>
+
+<script>
+(function () {
+  function send(name, params) { if (window.gtag) gtag('event', name, params); }
+
+  // Keep the campaign a visitor arrived with (for this tab), so a form sent
+  // later, on any page, still says which post or channel brought them.
+  var KEYS = ['utm_source', 'utm_medium', 'utm_campaign'];
+  var store = {};
+  try { store = JSON.parse(sessionStorage.getItem('insai_utm') || '{}') || {}; } catch (e) {}
+  var q = new URLSearchParams(location.search);
+  if (KEYS.some(function (k) { return q.get(k); })) {
+    store = {};
+    KEYS.forEach(function (k) { if (q.get(k)) store[k] = q.get(k).slice(0, 100); });
+    try { sessionStorage.setItem('insai_utm', JSON.stringify(store)); } catch (e) {}
+  }
+  document.querySelectorAll('input[data-utm]').forEach(function (el) {
+    el.value = store[el.getAttribute('data-utm')] || '';
+  });
+
+  function sectionOf(el) {
+    var sec = el.closest('section[id]');
+    if (sec) return sec.id;
+    if (el.closest('footer')) return 'footer';
+    if (el.closest('#navbar, #mobile-nav')) return 'nav';
+    return 'other';
+  }
+  function slug(t) {
+    return (t || '').toLowerCase().replace(/&[a-z]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
+  }
+
+  // Every link and button click. Tagged ones keep their data-cta name; the rest
+  // are named section:link-text, so nothing on the page goes uncounted.
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('a[href], button');
+    if (!el || el.closest('#cookie-consent-banner') || (el.type === 'submit' && el.form)) return;
+    var text = (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim();
+    var label = text || el.getAttribute('aria-label') || (el.querySelector('img') || {}).alt || 'icon';
+    var section = sectionOf(el);
+    var params = { cta: el.getAttribute('data-cta') || section + ':' + slug(label), section: section, link_text: label.slice(0, 100) };
+    if (el.href) params.link_url = el.href;
+    send('cta_click', params);
+  }, true);
+
+  // A section counts as seen once half of it (or half the screen, for tall
+  // sections) has been on screen for a full second.
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section[id]'));
+  if ('IntersectionObserver' in window && sections.length) {
+    var timers = {};
+    var steps = [];
+    for (var i = 0; i <= 20; i++) steps.push(i / 20);
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var id = en.target.id;
+        var need = Math.min(en.boundingClientRect.height, window.innerHeight) * 0.5;
+        if (en.isIntersecting && en.intersectionRect.height >= need) {
+          if (!timers[id]) {
+            timers[id] = setTimeout(function () {
+              io.unobserve(en.target);
+              send('section_view', { section: id, section_index: sections.indexOf(en.target) + 1 });
+            }, 1000);
+          }
+        } else if (timers[id]) {
+          clearTimeout(timers[id]);
+          timers[id] = 0;
+        }
+      });
+    }, { threshold: steps });
+    sections.forEach(function (sec) { io.observe(sec); });
+  }
+
+  // Scroll depth at 25, 50, 75 and 100 percent of the page
+  var marks = [25, 50, 75, 100], hit = {}, ticking = false;
+  function checkDepth() {
+    ticking = false;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = max <= 0 ? 100 : window.scrollY / max * 100;
+    marks.forEach(function (m) {
+      if (!hit[m] && pct >= m - 1) { hit[m] = true; send('scroll_depth', { depth: m }); }
+    });
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(checkDepth); }
+  }, { passive: true });
+
+  // First touch on a form (the send itself is generate_lead, failures form_error)
+  document.querySelectorAll('form').forEach(function (form) {
+    form.addEventListener('focusin', function onStart() {
+      form.removeEventListener('focusin', onStart);
+      send('form_start', { form_name: form.dataset.formName || 'study-inquiry' });
+    });
+  });
+})();
+</script>
 </body>
 </html>
